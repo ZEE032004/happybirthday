@@ -10,7 +10,7 @@ window.CONFIG = {
   candles: 7,
 
   /* Names also accepted in the two-person museum unlock form. Authentication
-     is handled by the Google accounts listed below, not these display names. */
+     is handled by the email addresses listed below, not these display names. */
   users: {
     gf:    { loginName: "princess" },
     admin: { loginName: "admin" }
