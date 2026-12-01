@@ -6,11 +6,11 @@ function requireSupabase() {
   }
 }
 
-export async function signIn() {
+export async function signIn(email) {
   requireSupabase();
-  const { error } = await supabase.auth.signInWithOAuth({
-    provider: 'google',
-    options: { redirectTo: window.location.origin }
+  const { error } = await supabase.auth.signInWithOtp({
+    email,
+    options: { emailRedirectTo: window.location.origin }
   });
   if (error) throw error;
 }
