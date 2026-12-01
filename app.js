@@ -161,7 +161,12 @@ import { codedPortrait } from './coded-portrait.js';
     show('login');
   }
   async function logout() {
-    try { await signOutUser(); } catch (e) { toast('Could not sign out. Please try again.'); }
+    try {
+      await signOutUser();
+      clearSession();
+    } catch (e) {
+      toast('Could not sign out. Please try again.');
+    }
   }
   $('#btnLogout').onclick = logout;
   $('#dashLogout').onclick = logout;

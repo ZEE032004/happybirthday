@@ -12,8 +12,8 @@ window.CONFIG = {
   /* Names also accepted in the two-person museum unlock form. Authentication
      is handled by the email addresses listed below, not these display names. */
   users: {
-    gf:    { loginName: "Iman" },
-    admin: { loginName: "admin" }
+    gf:    { loginName: "iman" },
+    admin: { loginName: "zee" }
   },
 
   /* SLICE 1 — best wishes. {her} and {him} are replaced by the names above. */
@@ -73,7 +73,8 @@ window.CONFIG = {
     wish: "images/her-main.jpg",
     gallery: [
       "images/1.jpg", "images/2.jpg", "images/3.jpg", "images/4.jpg",
-      "images/5.jpg", "images/6.jpg", "images/7.jpg", "images/8.jpg"
+      "images/5.jpg", "images/6.jpg", "images/7.jpg", "images/8.jpg",
+      "images/9.jpg", "images/10.jpg"
     ],
     galleryNames: [
       { latin: "Cor Meum", english: "My heart" },
@@ -83,20 +84,22 @@ window.CONFIG = {
       { latin: "Lux Mea", english: "My light" },
       { latin: "Caelum Meum", english: "My heaven" },
       { latin: "Mundus Meus", english: "My world" },
-      { latin: "Corculum Meum", english: "My little heart" }
+      { latin: "Corculum Meum", english: "My little heart" },
+      { latin: "Amica Mea", english: "My companion" },
+      { latin: "Gaudium Meum", english: "My joy" }
     ],
     museum: [
-      "images/museum/museum-01.jpg", "images/museum/museum-02.jpg",
-      "images/museum/museum-03.jpg", "images/museum/museum-04.jpg",
-      "images/museum/museum-05.jpg", "images/museum/museum-06.jpg",
-      "images/museum/museum-07.jpg", "images/museum/museum-08.jpg",
-      "images/museum/museum-09.jpg", "images/museum/museum-10.jpg",
-      "images/museum/museum-11.jpg", "images/museum/museum-12.jpg",
-      "images/museum/museum-13.jpg", "images/museum/museum-14.jpg",
-      "images/museum/museum-15.jpg", "images/museum/museum-16.jpg",
-      "images/museum/museum-17.jpg", "images/museum/museum-18.jpg",
-      "images/museum/museum-19.jpg", "images/museum/museum-20.png",
-      "images/museum/museum-21.jpeg", "images/museum/museum-22.jpeg"
+      "images/museum/museum-01.jpg?v=20261202", "images/museum/museum-02.jpg?v=20261202",
+      "images/museum/museum-03.jpg?v=20261202", "images/museum/museum-04.jpg?v=20261202",
+      "images/museum/museum-05.jpg?v=20261202", "images/museum/museum-06.jpg?v=20261202",
+      "images/museum/museum-07.jpg?v=20261202", "images/museum/museum-08.jpg?v=20261202",
+      "images/museum/museum-09.jpg?v=20261202", "images/museum/museum-10.jpg?v=20261202",
+      "images/museum/museum-11.jpg?v=20261202", "images/museum/museum-12.jpg?v=20261202",
+      "images/museum/museum-13.jpg?v=20261202", "images/museum/museum-14.jpg?v=20261202",
+      "images/museum/museum-15.jpg?v=20261202", "images/museum/museum-16.jpg?v=20261202",
+      "images/museum/museum-17.jpg?v=20261202", "images/museum/museum-18.jpg?v=20261202",
+      "images/museum/museum-19.jpg?v=20261202", "images/museum/museum-20.jpg?v=20261202",
+      "images/museum/museum-21.jpg?v=20261202", "images/museum/museum-22.jpg?v=20261202"
     ]
   },
 
