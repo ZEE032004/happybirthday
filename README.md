@@ -1,6 +1,6 @@
 # Birthday surprise web app
 
-A static HTML/CSS/JavaScript site with Google sign-in and shared state in Supabase. It has no build step.
+A static HTML/CSS/JavaScript site with email magic-link sign-in and shared state in Supabase. It has no build step.
 
 ## Customize
 
@@ -15,10 +15,11 @@ Edit `config.js`:
 ## Set up Supabase
 
 1. Create a Supabase project.
-2. In **Authentication → Providers**, enable Google and add the Google OAuth client ID and secret. In Google Cloud, use the Supabase callback URL shown in the provider settings as an authorized redirect URI.
+2. In **Authentication → Providers**, keep the Email provider enabled. The app uses email magic links; no Google OAuth client is needed.
 3. In **Authentication → URL Configuration**, set the Site URL to your Vercel deployment URL and add that URL, plus `http://localhost:8000`, to the redirect URL allowlist. Add your final custom domain here too if you use one.
 4. Open the Supabase SQL Editor and run [`supabase/schema.sql`](supabase/schema.sql). It creates the shared-state table and RLS policy, restricting all reads and writes to the two approved accounts.
 5. Copy the project's URL and anon/publishable key into `config.js`. If you change the approved accounts, update the SQL policy as well.
+6. Configure custom SMTP in Supabase for reliable email delivery. The built-in email service may be rate-limited.
 
 Do not disable RLS or add public read/write policies. The client-side email list only assigns app roles; the SQL policy is the data-access boundary.
 Existing Firebase data is not copied automatically; this setup starts with an empty Supabase table.
@@ -31,7 +32,7 @@ From the project directory:
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000`. Google sign-in requires the redirect URL to be allowlisted in Supabase.
+Open `http://localhost:8000`. Email sign-in requires the redirect URL to be allowlisted in Supabase.
 
 ## Deploy to Vercel
 
