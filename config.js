@@ -80,8 +80,8 @@ window.CONFIG = {
   /* Supabase project settings. Use the project URL and publishable/anon key;
      access is restricted by the database RLS policies, not these values. */
   supabase: {
-    url: "",
-    anonKey: "",
+    url: "https://zjspgacthuzqvruudfds.supabase.co",
+    anonKey: "sb_publishable_yt9rFU8K1nJhA_G5cJRqHA_cqt-WubA",
     table: "birthday_state",
     allowedUsers: {
       admin: "ansari124463@gmail.com",
