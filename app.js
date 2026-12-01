@@ -100,6 +100,7 @@ import './store.js';
   /* ---------------- login ---------------- */
   $('#loginTitle').textContent = `A surprise for ${C.herName}`;
   let activeUid = null;
+  const emailsFor = allowed => Array.isArray(allowed) ? allowed : [allowed];
     $('#loginForm').addEventListener('submit', async event => {
     event.preventDefault();
     const err = $('#loginErr');
@@ -108,7 +109,7 @@ import './store.js';
     status.textContent = '';
     const email = $('#loginEmail').value.trim().toLowerCase();
     const isAllowed = Object.values(C.supabase.allowedUsers)
-      .some(allowed => allowed.toLowerCase() === email);
+      .some(allowed => emailsFor(allowed).some(address => address.toLowerCase() === email));
     if (!isAllowed) {
       err.textContent = 'Enter one of the approved email addresses.';
       return;
@@ -131,7 +132,7 @@ import './store.js';
       return;
     }
     const email = (user.email || '').trim().toLowerCase();
-    const match = Object.entries(C.supabase.allowedUsers).find(([, allowed]) => allowed.toLowerCase() === email);
+    const match = Object.entries(C.supabase.allowedUsers).find(([, allowed]) => emailsFor(allowed).some(address => address.toLowerCase() === email));
     if (!match) {
       err.textContent = 'This email address is not allowed to use this surprise.';
       try { await signOutUser(); } catch (e) { err.textContent = 'Could not sign out this unapproved account. Refresh and try again.'; }

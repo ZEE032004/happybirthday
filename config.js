@@ -85,7 +85,7 @@ window.CONFIG = {
     table: "birthday_state",
     allowedUsers: {
       admin: "ansari124463@gmail.com",
-      gf: "imanyounas52@gmail.com"
+      gf: ["imanyounas52@gmail.com", "zeeshan06042003@gmail.com"]
     }
   }
 };
