@@ -100,14 +100,26 @@ import './store.js';
   /* ---------------- login ---------------- */
   $('#loginTitle').textContent = `A surprise for ${C.herName}`;
   let activeUid = null;
-  $('#lgGoogle').addEventListener('click', async () => {
-    const err = $('#loginErr'); err.textContent = '';
-    const button = $('#lgGoogle');
+    $('#loginForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const err = $('#loginErr');
+    const status = $('#loginStatus');
+    err.textContent = '';
+    status.textContent = '';
+    const email = $('#loginEmail').value.trim().toLowerCase();
+    const isAllowed = Object.values(C.supabase.allowedUsers)
+      .some(allowed => allowed.toLowerCase() === email);
+    if (!isAllowed) {
+      err.textContent = 'Enter one of the approved email addresses.';
+      return;
+    }
+    const button = $('#lgEmail');
     button.disabled = true;
     try {
-      await signIn();
+      await signIn(email);
+      status.textContent = 'Check your inbox for the sign-in link. Also check your spam folder.';
     } catch (e) {
-      err.textContent = e.message || 'Could not sign in with Google. Please try again.';
+      err.textContent = e.message || 'Could not send the sign-in link. Please try again.';
     } finally {
       button.disabled = false;
     }
@@ -121,7 +133,7 @@ import './store.js';
     const email = (user.email || '').trim().toLowerCase();
     const match = Object.entries(C.supabase.allowedUsers).find(([, allowed]) => allowed.toLowerCase() === email);
     if (!match) {
-      err.textContent = 'This Google account is not allowed to use this surprise.';
+      err.textContent = 'This email address is not allowed to use this surprise.';
       try { await signOutUser(); } catch (e) { err.textContent = 'Could not sign out this unapproved account. Refresh and try again.'; }
       return;
     }
