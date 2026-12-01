@@ -20,9 +20,14 @@
     <div class="login-card">
       <div class="login-emoji">🎁</div>
       <h1 id="loginTitle">A surprise for you</h1>
-      <p class="sub">Sign in with one of the two approved Google accounts.</p>
-      <button id="lgGoogle" class="primary" type="button">Continue with Google</button>
+      <p class="sub">Enter one of the approved email addresses and we’ll send you a sign-in link.</p>
+      <form id="loginForm">
+        <label class="sr-only" for="loginEmail">Email address</label>
+        <input id="loginEmail" type="email" placeholder="Email address" autocomplete="email" required>
+        <button id="lgEmail" class="primary" type="submit">Email me a sign-in link</button>
+      </form>
       <p id="loginErr" class="err" role="alert"></p>
+      <p id="loginStatus" class="sub" role="status" aria-live="polite"></p>
     </div>
   </section>
 
