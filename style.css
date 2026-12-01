@@ -121,6 +121,10 @@ input:focus,textarea:focus{border-color:var(--rose2);box-shadow:0 0 0 3px rgba(2
   box-shadow:0 8px 24px rgba(0,0,0,.35);animation:fadeUp .7s both}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px) scale(.96)}}
 .gallery img{width:100%;display:block}
+.gallery-name{width:100%;border:0;border-top:1px solid rgba(255,255,255,.16);background:rgba(38,9,38,.78);color:var(--gold);
+  padding:.65rem .5rem;font:700 1.1rem 'Dancing Script',cursive;cursor:pointer;transition:background .2s,color .2s}
+.gallery-name:hover,.gallery-name[aria-pressed="true"]{background:rgba(38,9,38,.96);color:#fff}
+.gallery-name:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
 .gallery .ph{aspect-ratio:3/4;display:grid;place-items:center;text-align:center;font-size:2.6rem;color:#fff;padding:1rem}
 .gallery .ph small{display:block;font-size:.8rem;opacity:.85}
 .balloons{position:fixed;inset:0;pointer-events:none;z-index:39;overflow:hidden}
@@ -141,12 +145,19 @@ button.rec.on{background:#ff3b5c;border-color:#ff3b5c;animation:rec 1s infinite}
 .player audio{flex:1;min-width:200px;max-width:100%}
 .status{min-height:1.4em;text-align:center;margin:.7rem 0 0;color:var(--muted)}
 .card .primary{display:block;margin:.4rem auto 0}
+.song-box{width:min(100%,560px);margin:.7rem auto 1rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.07);text-align:center}
+.song-box h3{font-family:'Dancing Script',cursive;font-size:1.7rem;color:var(--gold);margin:0 0 .6rem}
+.song-audio{width:100%;max-width:440px}
+.song-lyric{min-height:3.2em;display:grid;place-items:center;font-family:'Dancing Script',cursive;font-size:clamp(1.25rem,4.8vw,1.8rem);line-height:1.45;color:#fff;margin:.65rem 0 0}
+.song-lyric.lyric-in{animation:lyric-in .35s ease both}
+@keyframes lyric-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* slice 4 */
 .gate{text-align:center;display:flex;flex-direction:column;gap:.8rem;align-items:center}
 .gate .big-emoji{font-size:4rem}
 .gate input{max-width:340px}
 .gate .row{display:flex;flex-direction:column;gap:.6rem;width:100%;align-items:center}
+.portrait-caption{font-family:'Dancing Script',cursive;font-size:clamp(2rem,7vw,3rem);color:var(--gold);margin:0;text-align:center;text-shadow:0 4px 20px rgba(255,92,138,.6)}
 .dots::after{content:'';animation:dots 1.4s steps(4) infinite}
 @keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
 

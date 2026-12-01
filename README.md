@@ -7,10 +7,10 @@ A static HTML/CSS/JavaScript site with email magic-link sign-in and shared state
 Edit `config.js`:
 
 - Set `herName`, `hisName`, and `candles`.
-- Edit `wishes`.
+- Edit `wishes` and the timed song lyrics for cake slice 3 under `poetry.song`.
 - Add photos under `images/` and list them under `photos`.
 - Set `supabase.url` and `supabase.anonKey` from your Supabase project's API settings. These are public client settings; database access is protected by RLS.
-- Keep `supabase.allowedUsers` in sync with `supabase/schema.sql`. Multiple email addresses can share the same app role.
+- Keep `supabase.allowedUsers` in sync with the approved email addresses in `supabase/schema.sql`.
 
 ## Set up Supabase
 
@@ -21,7 +21,7 @@ Edit `config.js`:
 5. Copy the project's URL and anon/publishable key into `config.js`. If you change the approved accounts, update the SQL policy as well.
 6. Configure custom SMTP in Supabase for reliable email delivery. The built-in email service may be rate-limited.
 
-Do not disable RLS or add public read/write policies. The client-side email list only assigns app roles; the SQL policy is the data-access boundary.
+Do not disable RLS or add public read/write policies. The client-side email list only assigns app roles; multiple emails can share a role. The SQL policy is the data-access boundary.
 Existing Firebase data is not copied automatically; this setup starts with an empty Supabase table.
 
 ## Run locally

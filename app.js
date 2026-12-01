@@ -1,5 +1,6 @@
 import { signIn, signOutUser, watchAuth } from './supabase-auth.js';
 import './store.js';
+import { codedPortrait } from './coded-portrait.js';
 
 (() => {
   'use strict';
@@ -466,13 +467,30 @@ import './store.js';
     const phNode = i => h('div', { class: 'ph', style: `background:${hues(i)}` }, h('div', {}, '💖', h('small', {}, `Photo ${i + 1}`)));
     list.forEach((src, i) => {
       const g = h('div', { class: 'g', style: `animation-delay:${i * .12}s` });
+      const name = C.photos.galleryNames && C.photos.galleryNames[i];
+      const nameButton = name ? h('button', {
+        class: 'gallery-name',
+        type: 'button',
+        'aria-label': `Translate ${name.latin} into English`,
+        'aria-pressed': 'false'
+      }, name.latin) : null;
+      if (nameButton) {
+        nameButton.addEventListener('click', e => {
+          e.stopPropagation();
+          const translated = nameButton.getAttribute('aria-pressed') !== 'true';
+          nameButton.textContent = translated ? name.english : name.latin;
+          nameButton.setAttribute('aria-pressed', String(translated));
+          nameButton.setAttribute('aria-label', translated ? `Show ${name.latin} in Latin` : `Translate ${name.latin} into English`);
+        });
+      }
       const open = () => {
         const lb = h('div', { class: 'lightbox', onclick: () => lb.remove() });
         if (src && !g.dataset.broken) lb.append(h('img', { src, alt: '' })); else { const p = phNode(i); lb.append(p); }
         document.body.append(lb);
       };
-      if (src) g.append(h('img', { src, loading: 'lazy', alt: '', onerror: () => { g.dataset.broken = 1; g.innerHTML = ''; g.append(phNode(i)); } }));
+      if (src) g.append(h('img', { src, loading: 'lazy', alt: '', onerror: e => { g.dataset.broken = 1; e.target.remove(); g.prepend(phNode(i)); } }));
       else g.append(phNode(i));
+      if (nameButton) g.append(nameButton);
       g.addEventListener('click', open);
       grid.append(g);
     });
@@ -544,28 +562,101 @@ import './store.js';
   function part5(body) {
     const data = C.birthday || {};
     body.append(h('h2', {}, fill(data.title || `Happy Birthday, ${C.herName}! 🎂`)));
-    const box = h('div', { class: 'typed' });
-    (data.lines || []).forEach(line => box.append(h('p', { class: 'in' }, fill(line))));
+    const portrait = h('div', { id: 'portrait', style: 'max-width:480px;margin:0 auto;width:100%' });
     body.append(
       h('div', { class: 'gate' },
-        h('div', { class: 'big-emoji' }, '🎂'),
-        box
+        portrait,
+        h('p', { class: 'portrait-caption' }, 'Happy Birthday')
       ),
       h('button', { class: 'primary', onclick: () => closePanel() }, 'Back to the cake 🎂')
     );
+    const portraitEffect = codedPortrait(portrait, 'images/me.jpg', {
+      zoom: 1.3,
+      focus: [0.5, 0.35],
+      contrast: 1.5,
+      cols: 120,
+      chars: '01',
+      aspect: 1.25,
+    });
     Confetti.burst(innerWidth / 2, innerHeight / 3, 100);
+    return () => portraitEffect && portraitEffect.destroy();
   }
 
-  /* ---- slice 3: poetry ---- */
+  /* ---- slice 3: poetry and timed song ---- */
   function part6(body) {
     const data = C.poetry || {};
     body.append(h('h2', {}, fill(data.title || 'A little poem for you')));
     const poem = h('div', { class: 'poetry' });
     (data.lines || []).forEach(line => poem.append(h('p', {}, fill(line))));
+    const song = data.song || {};
+    const lyrics = song.lyrics || [];
+    const audio = song.src ? h('audio', {
+      class: 'song-audio',
+      controls: '',
+      preload: 'metadata',
+      src: song.src,
+      'aria-label': 'Birthday song'
+    }) : null;
+    const lyric = h('p', { class: 'song-lyric', role: 'status', 'aria-live': 'polite' }, 'Press play to hear the song and see the lyrics.');
+    let lyricIndex = -1;
+    let lyricFrame = 0;
+    const syncLyric = () => {
+      let next = -1;
+      for (let i = 0; i < lyrics.length; i++) {
+        if (audio.currentTime >= lyrics[i].time) next = i;
+        else break;
+      }
+      if (next === lyricIndex) return;
+      lyricIndex = next;
+      lyric.textContent = next < 0 ? 'Press play to hear the song and see the lyrics.' : lyrics[next].text;
+      lyric.classList.remove('lyric-in');
+      if (next >= 0) {
+        void lyric.offsetWidth;
+        lyric.classList.add('lyric-in');
+      }
+    };
+    const trackLyrics = () => {
+      syncLyric();
+      if (!audio.paused && !audio.ended) lyricFrame = requestAnimationFrame(trackLyrics);
+    };
+    const startLyricTracking = () => {
+      cancelAnimationFrame(lyricFrame);
+      trackLyrics();
+    };
+    const stopLyricTracking = () => {
+      cancelAnimationFrame(lyricFrame);
+      lyricFrame = 0;
+    };
+    const songBox = audio && lyrics.length ? h('div', { class: 'song-box' },
+      h('h3', {}, 'A song for you 💖'),
+      audio,
+      lyric
+    ) : null;
+    if (songBox) {
+      audio.addEventListener('play', startLyricTracking);
+      audio.addEventListener('timeupdate', syncLyric);
+      audio.addEventListener('seeked', syncLyric);
+      audio.addEventListener('pause', () => { stopLyricTracking(); syncLyric(); });
+      audio.addEventListener('ended', stopLyricTracking);
+      audio.addEventListener('error', () => {
+        stopLyricTracking();
+        lyric.textContent = 'The song could not be loaded.';
+        lyric.classList.remove('lyric-in');
+      });
+    }
     body.append(
       poem,
+      ...(songBox ? [songBox] : []),
       h('button', { class: 'primary', style: 'margin-top:1.2rem', onclick: () => closePanel() }, 'Back to the cake 💖')
     );
+    return () => {
+      if (audio) {
+        stopLyricTracking();
+        audio.pause();
+        audio.removeAttribute('src');
+        audio.load();
+      }
+    };
   }
 
   /* ---- slice 6: locked until both are here, then the 3D museum ---- */
@@ -627,7 +718,7 @@ import './store.js';
     window.Museum.start({
       role, solo, store: S,
       herName: C.herName, hisName: C.hisName,
-      photos: (C.photos.museum && C.photos.museum.length) ? C.photos.museum : (C.photos.gallery || []),
+      photos: C.photos.museum || [],
       emotes: (C.emotes && C.emotes[role]) || ['dance'],
       onExit: () => { refreshStage(); }
     });
