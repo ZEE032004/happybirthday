@@ -10,14 +10,14 @@ Edit `config.js`:
 - Edit `wishes`.
 - Add photos under `images/` and list them under `photos`.
 - Set `supabase.url` and `supabase.anonKey` from your Supabase project's API settings. These are public client settings; database access is protected by RLS.
-- Keep `supabase.allowedUsers` in sync with the approved email addresses in `supabase/schema.sql`.
+- Keep `supabase.allowedUsers` in sync with `supabase/schema.sql`. Multiple email addresses can share the same app role.
 
 ## Set up Supabase
 
 1. Create a Supabase project.
 2. In **Authentication → Providers**, keep the Email provider enabled. The app uses email magic links; no Google OAuth client is needed.
 3. In **Authentication → URL Configuration**, set the Site URL to your Vercel deployment URL and add that URL, plus `http://localhost:8000`, to the redirect URL allowlist. Add your final custom domain here too if you use one.
-4. Open the Supabase SQL Editor and run [`supabase/schema.sql`](supabase/schema.sql). It creates the shared-state table and RLS policy, restricting all reads and writes to the two approved accounts.
+4. Open the Supabase SQL Editor and run [`supabase/schema.sql`](supabase/schema.sql). It creates the shared-state table and RLS policy, restricting all reads and writes to the approved accounts.
 5. Copy the project's URL and anon/publishable key into `config.js`. If you change the approved accounts, update the SQL policy as well.
 6. Configure custom SMTP in Supabase for reliable email delivery. The built-in email service may be rate-limited.
 
