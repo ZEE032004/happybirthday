@@ -19,12 +19,14 @@ to authenticated
 using (
   lower(auth.jwt() ->> 'email') in (
     'ansari124463@gmail.com',
-    'imanyounas52@gmail.com'
+    'imanyounas52@gmail.com',
+    'zeeshan06042003@gmail.com'
   )
 )
 with check (
   lower(auth.jwt() ->> 'email') in (
     'ansari124463@gmail.com',
-    'imanyounas52@gmail.com'
+    'imanyounas52@gmail.com',
+    'zeeshan06042003@gmail.com'
   )
 );
